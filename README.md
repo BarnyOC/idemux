@@ -58,13 +58,16 @@ appears again.
 ## Keys
 
 The dedicated server uses Ctrl+backtick as its prefix. The blue status bar sits
-at the top and shows these bindings on the right as a cheat sheet.
+at the top in two rows: repo tabs on the first and these key hints on the
+second. `prefix+h` hides the hint row; a `prefix+h` reminder stays next to the
+clock so you can bring it back.
 
 | Key          | Action                                      |
 |--------------|---------------------------------------------|
 | `prefix+Tab` | move focus to the other pane                |
 | `prefix+g`   | left pane: editor <-> lazygit               |
 | `prefix+a`   | right pane: agent <-> shell                 |
+| `prefix+h`   | show/hide the key hint row                  |
 | `prefix+o`   | open more repos with fzf                    |
 | `prefix+X`   | close the current repo (with confirmation)  |
 | `prefix+x`   | same as above (case-insensitive shortcut)   |
@@ -130,6 +133,7 @@ IDE_EDITOR='nvim -O'
 | `idemux close [window]`  | Close a repo window (`prefix+X`)                         |
 | `idemux toggle-left`     | Swap editor/lazygit (`prefix+g`)                         |
 | `idemux toggle-right`    | Swap agent/shell (`prefix+a`)                            |
+| `idemux toggle-hints`    | Show/hide the key hint row (`prefix+h`)                  |
 | `idemux reload`          | Re-source the tmux config and clean up (`prefix+r`)      |
 | `idemux setup`           | Re-run the config wizard                                 |
 | `idemux config`          | Edit the config file                                     |
@@ -145,6 +149,9 @@ IDE_EDITOR='nvim -O'
   names are prefixed with the parent directory). The window option `@idemux_repo`
   records the absolute path, so opening the same repo again focuses the
   existing window instead of creating a duplicate.
+- **Hint row.** The status bar uses tmux's second status line for the key
+  hints. `prefix+h` toggles it and, while hidden, leaves a `prefix+h show hints`
+  reminder next to the clock.
 - **State-preserving toggles.** Hidden panes live in a detached `_idemux_parking`
   session. Toggling joins the alternate pane into the repo window and breaks
   the visible one out. Both processes keep running; nvim keeps its buffers and

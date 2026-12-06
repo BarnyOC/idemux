@@ -58,6 +58,7 @@ Usage:
   idemux close [window]   Close a repo window (prefix+X)
   idemux toggle-left      Swap editor <-> lazygit (prefix+g)
   idemux toggle-right     Swap agent <-> shell (prefix+a)
+  idemux toggle-hints     Show/hide the key hint row (prefix+h)
   idemux reload           Reload idemux.conf and clean up orphaned panes (prefix+r)
   idemux help             Show this help
 
@@ -65,6 +66,7 @@ Inside the IDE (prefix is Ctrl+backtick; Ctrl+Space works too):
   prefix+Tab switch pane (left <-> right)
   prefix+g   editor <-> lazygit
   prefix+a   agent  <-> shell
+  prefix+h   show/hide the key hint row
   prefix+o   open more repos with fzf
   prefix+X   close the current repo
   prefix+r   reload configuration
@@ -429,6 +431,20 @@ toggle() {
   fi
 }
 
+# ---------------------------------------------------------------- hints
+
+toggle_hints() {
+  tm has-session -t "=$SESSION" 2>/dev/null || die "no IDE session is running"
+
+  if [[ $(tm show-options -gv status 2>/dev/null) == 2 ]]; then
+    tm set-option -g status on
+    tm set-option -g @idemux_hints off
+  else
+    tm set-option -g status 2
+    tm set-option -g @idemux_hints on
+  fi
+}
+
 # ---------------------------------------------------------------- session
 
 set_tmux_env() {
@@ -690,6 +706,9 @@ case ${1:-} in
   toggle-right)
     load_config
     toggle right "${2:-}"
+    ;;
+  toggle-hints)
+    toggle_hints
     ;;
   reload)
     cmd_reload
